@@ -1,0 +1,30 @@
+
+yaml
+name: Build Nulls Brawl Tweak
+
+on:
+  workflow_dispatch: # Запуск вручную кнопкой в интерфейсе GitHub
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Compile dylib for iOS (arm64)
+      run: |
+        xcrun --sdk iphoneos clang++ -dynamiclib -arch arm64 \
+          -isysroot $(xcrun --sdk iphoneos --show-sdk-path) \
+          -framework UIKit \
+          -framework Foundation \
+          -lobjc \
+          -o NullsBrawlModsTweak.dylib NullsBrawlModsTweak.mm
+
+    - name: Upload compiled Tweak to Artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: NullsBrawlModsTweak
+        path: NullsBrawlModsTweak.dylib
+
