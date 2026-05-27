@@ -1,0 +1,27 @@
+name: Build Nulls Brawl Tweak
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Compile dylib for iOS (arm6
+        run: |
+          xcrun --sdk iphoneos clang++ -d
+          -isysroot $(xcrun --sdk iphon
+          -framework UIKit \
+          -framework Foundation \
+          -lobjc \
+          -o NullsBrawlModsTweak.dylib
+
+      - name: Upload compiled Tweak to Ar
+        uses: actions/upload-artifact@v3
+        with:
+          name: NullsBrawlModsTweak
+          path: NullsBrawlModsTweak.dylib
